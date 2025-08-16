@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Themeable SVG Cogs</title>
+    <style>
+      /* Update these variables to change the colors of the cogs and background */
+      :root {
+        --color-primary: #f39c12; /* Color for the large cog */
+        --color-secondary: #3498db; /* Color for the small cog */
+        --bg-color: #2c3e50; /* Background color */
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: var(--bg-color);
+        font-family: sans-serif;
+        color: #ecf0f1;
+      }
+
+      .container {
+        text-align: center;
+        padding: 2rem;
+      }
+
+      svg {
+        max-width: 400px;
+        width: 100%;
+        overflow: visible; /* Ensures shadows or strokes aren't clipped */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Themeable SVG Cogs</h1>
+      <svg viewBox="0 0 100 100" aria-labelledby="cogsTitle cogsDesc">
+        <title id="cogsTitle">Spinning Cogs Animation</title>
+        <desc id="cogsDesc">
+          An animation of a large orange 12-tooth cog turning a smaller blue
+          8-tooth cog.
+        </desc>
+        <defs>
+          <!-- Tooth shape for the large cog (12 teeth) -->
+          <path id="tooth-lg" d="M-3 25 L3 25 L4 30 L-4 30 Z" />
+          <!-- Tooth shape for the small cog (8 teeth) -->
+          <path id="tooth-sm" d="M-2 16.7 L2 16.7 L2.7 20 L-2.7 20 Z" />
+        </defs>
+        <!--COG 1: Large Cog (12 teeth)-->
+        <g transform="translate(30, 50)">
+          <g class="rotator">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 0 0"
+              to="360 0 0"
+              dur="4s"
+              repeatCount="indefinite"
+            />
+
+            <!-- Geometry rescaled -->
+            <circle r="25" fill="var(--color-primary)" />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(0)"
+            />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(30)"
+            />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(60)"
+            />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(90)"
+            />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(120)"
+            />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(150)"
+            />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(180)"
+            />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(210)"
+            />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(240)"
+            />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(270)"
+            />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(300)"
+            />
+            <use
+              href="#tooth-lg"
+              fill="var(--color-primary)"
+              transform="rotate(330)"
+            />
+            <circle r="8" fill="var(--bg-color)" />
+          </g>
+        </g>
+
+        <!-- COG 2: Small Cog (8 teeth)-->
+        <g transform="translate(75, 50)">
+          <g class="rotator">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 0 0"
+              to="-360 0 0"
+              dur="2.667s"
+              repeatCount="indefinite"
+            />
+
+            <!-- Geometry rescaled -->
+            <circle r="16.7" fill="var(--color-secondary)" />
+            <!-- Initial rotation is offset by 22.5 degrees to mesh teeth -->
+            <use
+              href="#tooth-sm"
+              fill="var(--color-secondary)"
+              transform="rotate(22.5)"
+            />
+            <use
+              href="#tooth-sm"
+              fill="var(--color-secondary)"
+              transform="rotate(67.5)"
+            />
+            <use
+              href="#tooth-sm"
+              fill="var(--color-secondary)"
+              transform="rotate(112.5)"
+            />
+            <use
+              href="#tooth-sm"
+              fill="var(--color-secondary)"
+              transform="rotate(157.5)"
+            />
+            <use
+              href="#tooth-sm"
+              fill="var(--color-secondary)"
+              transform="rotate(202.5)"
+            />
+            <use
+              href="#tooth-sm"
+              fill="var(--color-secondary)"
+              transform="rotate(247.5)"
+            />
+            <use
+              href="#tooth-sm"
+              fill="var(--color-secondary)"
+              transform="rotate(292.5)"
+            />
+            <use
+              href="#tooth-sm"
+              fill="var(--color-secondary)"
+              transform="rotate(337.5)"
+            />
+            <circle r="5" fill="var(--bg-color)" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  </body>
+</html>
