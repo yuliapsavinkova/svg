@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="24"
+   height="24"
+   fill="currentColor"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="ys-logo-golden.svg"
+   inkscape:version="1.4.2 (ebf0e940, 2025-05-08)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs3">
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect179"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect177"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1"
+       radius="0"
+       unit="px"
+       method="auto"
+       mode="F"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect176"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect164"
+       is_visible="true"
+       lpeversion="1" />
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect163"
+       is_visible="true"
+       lpeversion="1" />
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect162"
+       is_visible="true"
+       lpeversion="1" />
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect161"
+       is_visible="true"
+       lpeversion="1" />
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect160"
+       is_visible="true"
+       lpeversion="1" />
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect159"
+       is_visible="true"
+       lpeversion="1" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect4"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath11-1">
+      <path
+         id="path11-8"
+         style="opacity:0.291777;fill:#ff0000;stroke:#aa7676;stroke-width:0;stroke-linecap:square;stroke-opacity:0.773585"
+         d="M 0,0 H 24 V 24 H 0 Z" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath43-1">
+      <path
+         id="path43-9"
+         style="opacity:0.291777;fill:#ff0000;stroke:#aa7676;stroke-width:0;stroke-linecap:square;stroke-opacity:0.773585"
+         d="M 0,0 H 24 V 24 H 0 Z" />
+    </clipPath>
+  </defs>
+  <sodipodi:namedview
+     id="namedview3"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     showgrid="true"
+     inkscape:zoom="5.849947"
+     inkscape:cx="-0.17094172"
+     inkscape:cy="31.709689"
+     inkscape:window-width="1312"
+     inkscape:window-height="732"
+     inkscape:window-x="0"
+     inkscape:window-y="37"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid3"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="1"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="4"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <g
+     inkscape:groupmode="layer"
+     id="layer1"
+     inkscape:label="work"
+     style="display:inline">
+    <circle
+       id="path157"
+       style="fill:#010003;stroke:#000000"
+       cx="4.0846295"
+       cy="0.16671956"
+       r="0" />
+    <path
+       d="m 2,0 2.4863281,6 h 3.1035156 l -2.625,-6 z"
+       style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;fill:#7e2136;stroke-linejoin:bevel;paint-order:stroke fill markers;enable-background:accumulate;stop-color:#000000;stop-opacity:1;stroke-width:0;stroke-dasharray:none"
+       id="path178" />
+    <path
+       d="m 22,0 -2.486328,6 h -3.103516 l 2.625,-6 z"
+       style="baseline-shift:baseline;display:inline;overflow:visible;fill:#7e2136;stroke-linejoin:bevel;paint-order:stroke fill markers;enable-background:accumulate;stop-color:#000000;stroke-width:0;stroke-dasharray:none"
+       id="path178-8" />
+    <path
+       style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#40217e;fill-opacity:1;stroke-width:1;stroke-linejoin:bevel;paint-order:stroke fill markers;enable-background:accumulate;stop-color:#000000"
+       d="m -33.552091,19.443359 h -2.965273 L -28,40 h 2.965272 l 8.517364,-20.556641 h -2.965274 l -7.034726,16.082101 z"
+       id="path164-7"
+       sodipodi:nodetypes="cccccccc" />
+    <path
+       id="path171-2-1"
+       style="baseline-shift:baseline;display:inline;overflow:visible;fill:#2c7e21;fill-opacity:1;fill-rule:evenodd;stroke-width:0;stroke-dasharray:none;enable-background:accumulate;stop-color:#000000"
+       d="M 3.0546875,14 C 3.0180137,14.328454 3,14.66212 3,15 c 0,4.952796 4.047204,9 9,9 4.952796,0 9,-4.047204 9,-9 0,-0.33788 -0.01801,-0.671546 -0.05469,-1 H 17.917969 C 17.971733,14.324954 18,14.659004 18,15 c 0,3.331475 -2.668525,6 -6,6 -3.331475,0 -6,-2.668525 -6,-6 0,-0.340996 0.028267,-0.675046 0.082031,-1 z" />
+    <path
+       style="baseline-shift:baseline;display:inline;overflow:visible;fill:#7e3921;fill-opacity:1;fill-rule:evenodd;stroke-width:0;stroke-dasharray:none;enable-background:accumulate;stop-color:#000000"
+       d="m -8,33.999999 c 3.331475,0 6,2.668525 6,6 0,3.331476 -2.668525,6.000002 -6,6.000002 -3.331475,0 -6,-2.668526 -6,-6.000002 0,-3.331475 2.668525,-6 6,-6 z"
+       id="path172-3-1-4"
+       sodipodi:nodetypes="sssss" />
+    <path
+       style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#215e7e;fill-opacity:1;fill-rule:evenodd;enable-background:accumulate;stop-color:#000000"
+       d="m -24,-5 c -4.952796,0 -9,4.047204 -9,9 0,4.952796 4.047204,9 9,9 4.952796,0 9,-4.047204 9,-9 0,-4.952796 -4.047204,-9 -9,-9 z"
+       id="path171-4-4" />
+    <g
+       id="path166-47"
+       style="opacity:1" />
+    <path
+       style="fill:#130508;fill-opacity:1;stroke:#307e21;stroke-width:0;stroke-linecap:butt;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m -20,-17 h -5 v 1 h 5 z"
+       id="path172-37-1" />
+    <path
+       style="baseline-shift:baseline;display:inline;overflow:visible;fill:#2c7e21;fill-opacity:1;fill-rule:evenodd;stroke-width:0;stroke-dasharray:none;enable-background:accumulate;stop-color:#000000"
+       d="m -27,52 c -4.952796,0 -9,4.047204 -9,9 0,4.952796 4.047204,9 9,9 4.952796,0 9,-4.047204 9,-9 0,-4.952796 -4.047204,-9 -9,-9 z m 0,3 c 3.331475,0 6,2.668525 6,6 0,3.331475 -2.668525,6 -6,6 -3.331475,0 -6,-2.668525 -6,-6 0,-3.331475 2.668525,-6 6,-6 z"
+       id="path171-2-1-9" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="draft"
+     style="display:inline"
+     sodipodi:insensitive="true">
+    <path
+       d="m 5.11,6.542 c 0.462,0.957 1.03,2.146 1.264,2.647 1.065,2.305 1.469,2.858 3.432,4.69 0.792,0.74 1.116,1.19 1.35,1.856 0.142,0.416 0.153,0.524 0.153,1.28 0,0.752 -0.017,0.866 -0.159,1.281 -0.086,0.251 -0.194,0.513 -0.24,0.581 l -0.079,0.13 h 3.53 v -1.445 c 0,-0.796 -0.03,-1.644 -0.064,-1.89 -0.13,-0.944 -0.557,-2.02 -1.08,-2.737 -0.303,-0.41 -0.82,-0.928 -1.56,-1.56 C 10.529,10.408 9.994,9.685 9.243,8.125 8.998,7.613 8.366,6.326 7.848,5.262 7.325,4.198 6.534,2.592 6.095,1.687 L 5.29,0.05 3.648,0.054 C 2.748,0.056 1.998,0.044 2,0.05 3.023,2.224 4.065,4.378 5.11,6.542"
+       id="path1"
+       style="display:inline;opacity:0.291777" />
+    <path
+       d="m 12.29,0.05 c 0,0 -0.195,0.08 -0.688,0.789 -0.571,0.826 -0.985,1.851 -1.12,2.797 -0.086,0.572 -0.09,1.513 0.006,2.05 0.272,1.547 1.224,3.047 2.497,3.948 0.516,0.368 1.054,0.634 2.067,1.03 1.331,0.527 2.01,1.02 2.571,1.869 0.538,0.815 0.77,1.58 0.77,2.56 0,2.196 -1.223,4.19 -3.205,5.215 -1.71,0.883 -3.93,0.928 -5.651,0.113 -1.597,-0.76 -2.69,-1.954 -3.392,-3.71 L 6.049,16.474 H 4.492 c -1.336,0 -1.557,0.011 -1.557,0.085 0,0.164 0.577,1.71 0.85,2.276 a 9.19,9.19 0 0 0 6.964,5.085 c 0.702,0.097 2.027,0.108 2.746,0.023 0.691,-0.085 1.874,-0.39 2.486,-0.651 0.566,-0.238 1.676,-0.884 2.1,-1.23 0.488,-0.39 1.23,-1.188 1.626,-1.743 0.459,-0.634 1.059,-1.812 1.285,-2.514 0.329,-1.003 0.49,-2.157 0.43,-3.058 C 21.29,12.743 20.449,10.845 19.141,9.611 18.281,8.801 17.561,8.365 16.355,7.924 15.443,7.59 14.995,7.342 14.525,6.904 13.822,6.249 13.485,5.517 13.427,4.526 A 2.8,2.8 0 0 1 13.5,3.664 c 0.092,-0.447 0.528,-1.42 0.832,-1.857 0.572,-0.824 1.4,-1.347 2.289,-1.748 z"
+       id="path2"
+       style="display:inline;opacity:0.291777" />
+    <path
+       d="M 18.014,0.643 A 165,165 0 0 0 17.002,2.477 82,82 0 0 1 16.159,4.005 C 16.054,4.195 15.827,4.6 15.664,4.911 l -0.306,0.57 h 1.528 c 1.244,0 1.54,-0.017 1.587,-0.074 a 5,5 0 0 0 0.29,-0.49 56,56 0 0 1 0.368,-0.675 c 0.611,-1.09 0.97,-1.739 1.323,-2.398 0.226,-0.421 0.548,-0.995 0.717,-1.275 0.173,-0.284 0.31,-0.527 0.31,-0.542 C 21.481,0.012 20.786,0 19.932,0 h -1.554 z"
+       id="path3"
+       style="display:none;opacity:0.291777" />
+  </g>
+</svg>

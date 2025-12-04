@@ -1,0 +1,233 @@
+<!-- Involute internal ring + pinion, mathematically correct, animated -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -120 240 240" width="400" height="400">
+    <defs>
+        <style>
+            .ring { fill:#111; }
+            .pinion { fill:#777; }
+            .outline{ fill:none; stroke:#000; stroke-width:0.2; opacity:0.25}
+            .center { fill:#000; }
+            /* animation: spin pinion clockwise; ring stays fixed (set ringSpin to animate both) */
+            @keyframes spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+        </style>
+    </defs>
+
+    <!-- Groups we’ll fill with computed paths -->
+    <g id="ringGroup" class="ring"></g>
+    <g id="pinionGroup" class="pinion"></g>
+
+    <!-- helpers (can toggle display to inspect circles) -->
+    <g id="debug" class="outline" style="display:none"></g>
+
+    <script><![CDATA[
+    // ====== Parameters you can tweak ======
+    const params = {
+      m: 2.0,           // module (mm per tooth in ISO) – controls size
+      alphaDeg: 20,     // pressure angle in degrees (standard = 20)
+      Zr: 60,           // ring (internal) teeth – must be > Zp + ~6 to avoid undercut
+      Zp: 20,           // pinion (external) teeth
+      addendum: 1.0,    // addendum factor (×m); 1.0 is standard
+      dedendum: 1.25,   // dedendum factor (×m); 1.25 is standard
+      backlash: 0.0,    // small angular relief in radians (optional)
+      pinionRPM: 6,     // animation speed for pinion (rev/s * 60 = rpm) -> here 6 rpm
+      ringSpinRPM: 0    // set to nonzero if you want ring to rotate too (same direction)
+    };
+
+    // ====== Math helpers ======
+    const TAU = Math.PI*2;
+    const alpha = params.alphaDeg * Math.PI/180;
+
+    function inv(x){ return Math.tan(x) - x; } // involute function
+    function polar(r, th){ return [r*Math.cos(th), r*Math.sin(th)]; }
+
+    function makeExternalGearPath(Z, m, alpha, addF, dedF, backlash){
+      // Reference radii
+      const r  = m*Z/2;                  // pitch radius
+      const rb = r*Math.cos(alpha);      // base radius
+      const ra = r + addF*m;             // addendum (tip) radius
+      const rf = Math.max(0, r - dedF*m);// dedendum (root) radius
+
+      // Guard: base must be <= addendum
+      if (rb >= ra) throw new Error("Base circle >= addendum circle; increase addendum or reduce alpha.");
+
+      // Angular tooth thickness at pitch circle (half-thickness about tooth centerline)
+      // Standard full tooth thickness at pitch circle is τ/(2Z). Backlash reduces it a tad.
+      const halfTooth = (Math.PI/(2*Z)) - backlash/2;
+
+      // Roll angle to reach addendum from base: r(t) = rb*sqrt(1+t^2) = ra => tA:
+      const tA = Math.sqrt((ra*ra)/(rb*rb) - 1);
+
+      // Roll angle to intersect root? In practice we trim at rf
+      const tF = rb <= rf ? Math.sqrt((rf*rf)/(rb*rb) - 1) : 0;
+
+      // sample involute between root intersect and tip
+      function involutePoint(t){
+        const x = rb*(Math.cos(t) + t*Math.sin(t));
+        const y = rb*(Math.sin(t) - t*Math.cos(t));
+        return [x,y];
+      }
+
+      // angle at pitch circle between tooth centerline and involute intersection:
+      // theta = halfTooth + inv(alpha)
+      const theta = halfTooth + inv(alpha);
+
+      // Build one tooth flank (right) as polyline; mirror for left
+      const steps = 16;
+      const ptsRight = [];
+      for (let i=0;i<=steps;i++){
+        const t = tF + (tA - tF)*i/steps;
+        const [x,y] = involutePoint(t);
+        // Rotate so that at pitch circle the involute is offset by +theta
+        const ang = theta;
+        const xr =  x*Math.cos(ang) - y*Math.sin(ang);
+        const yr =  x*Math.sin(ang) + y*Math.cos(ang);
+        // Clamp to addendum circle explicitly
+        const rr = Math.hypot(xr,yr);
+        const k = rr>0 ? Math.min(1, ra/rr) : 1;
+        ptsRight.push([xr*k, yr*k]);
+      }
+
+      // Mirror right flank around tooth centerline to get left flank
+      const ptsLeft = ptsRight.map(([x,y])=>[ x, -y ]).reverse();
+
+      // Add circular root arc between left/right at rf
+      const endL = ptsLeft[0];
+      const endR = ptsRight[0];
+      const aL = Math.atan2(endL[1], endL[0]);
+      const aR = Math.atan2(endR[1], endR[0]);
+      // Ensure we go the shorter way across root circle
+      let dAng = aR - aL;
+      while (dAng <= 0) dAng += TAU;
+      const rootSteps = Math.max(4, Math.floor( (dAng*rf) / (m*0.4) ));
+      const rootArc = [];
+      for (let i=0;i<=rootSteps;i++){
+        const ang = aL + dAng*i/rootSteps;
+        const [x,y] = polar(rf, ang);
+        rootArc.push([x,y]);
+      }
+
+      // Compose one tooth path
+      const tooth = [...ptsRight, ...ptsLeft, ...rootArc];
+
+      // Turn into full gear by rotating tooth Z times
+      const path = [];
+      for (let kTooth=0; kTooth<Z; kTooth++){
+        const rot = kTooth * TAU/Z;
+        const seg = tooth.map(([x,y])=>{
+          const xr = x*Math.cos(rot) - y*Math.sin(rot);
+          const yr = x*Math.sin(rot) + y*Math.cos(rot);
+          return [xr, yr];
+        });
+        path.push(seg);
+      }
+
+      // Convert to SVG path string (union of tooth loops)
+      let d = "";
+      for (const seg of path){
+        d += `M ${seg[0][0].toFixed(4)} ${seg[0][1].toFixed(4)} `;
+        for (let i=1;i<seg.length;i++){
+          d += `L ${seg[i][0].toFixed(4)} ${seg[i][1].toFixed(4)} `;
+        }
+        d += "Z ";
+      }
+      return { d, r, ra, rb, rf };
+    }
+
+    function makeInternalRingPath(Z, m, alpha, addF, dedF, backlash){
+      // For an internal gear, tooth directions are inverted.
+      // Geometry is equivalent to an external gear built then "cut out" of a bigger disk.
+      const ext = makeExternalGearPath(Z, m, alpha, addF, dedF, backlash);
+      const r  = ext.r;                    // pitch
+      const ra = Math.max(0, r - addF*m);  // internal gear addendum goes inward
+      const rf = r + dedF*m;               // outer radius (ring body)
+      // We'll build as: outer circle (rf) CW, minus teeth (reverse winding).
+      // Start with outer circle
+      const nOuter = Math.max(128, Math.floor( TAU*rf / (m*0.3) ));
+      let d = `M ${rf.toFixed(4)} 0 `;
+      for (let i=1;i<=nOuter;i++){
+        const ang = -TAU*i/nOuter; // CW
+        const x = rf*Math.cos(ang), y = rf*Math.sin(ang);
+        d += `L ${x.toFixed(4)} ${y.toFixed(4)} `;
+      }
+      d += "Z ";
+
+      // Now subtract “external tooth” but with reversed winding and mirrored across x-axis
+      // so that it becomes internal teeth.
+      // We can reuse the external tooth loops but apply: y -> -y, and reverse order.
+      const parser = (dStr)=>{
+        // very lightweight parser for "M x y L x y ... Z" pieces -> arrays of points per subpath
+        const toks = dStr.trim().split(/[\s,]+/);
+        const paths = [];
+        let i=0, cur=null;
+        while(i<toks.length){
+          const t = toks[i++];
+          if (t==='M'){
+            cur = [];
+            const x = parseFloat(toks[i++]), y = parseFloat(toks[i++]);
+            cur.push([x,y]);
+          } else if (t==='L'){
+            const x = parseFloat(toks[i++]), y = parseFloat(toks[i++]);
+            cur.push([x,y]);
+          } else if (t==='Z'){
+            if (cur) { paths.push(cur); cur=null; }
+          }
+        }
+        return paths;
+      };
+      const loops = parser(ext.d);
+      for (const loop of loops){
+        // mirror to make internal flank and reverse winding
+        const mirrored = loop.map(([x,y])=>[x, -y]).reverse();
+        d += `M ${mirrored[0][0].toFixed(4)} ${mirrored[0][1].toFixed(4)} `;
+        for (let i=1;i<mirrored.length;i++){
+          d += `L ${mirrored[i][0].toFixed(4)} ${mirrored[i][1].toFixed(4)} `;
+        }
+        d += "Z ";
+      }
+      return { d, r, ra, rb: ext.rb, rf };
+    }
+
+    // ====== Build the pair ======
+    const {m, alphaDeg, Zr, Zp, addendum, dedendum, backlash, pinionRPM, ringSpinRPM} = params;
+    const alphaRad = alphaDeg*Math.PI/180;
+
+    // Geometry
+    const ring   = makeInternalRingPath(Zr, m, alphaRad, addendum, dedendum, backlash);
+    const pinion = makeExternalGearPath(Zp, m, alphaRad, addendum, dedendum, backlash);
+
+    // Center distance for internal mesh:
+    const C = m*(Zr - Zp)/2;
+
+    // ====== Inject into SVG ======
+    const ringGroup   = document.getElementById('ringGroup');
+    const pinionGroup = document.getElementById('pinionGroup');
+    ringGroup.innerHTML   = `<path d="${ring.d}"/>`;
+    pinionGroup.innerHTML = `<g transform="translate(${C.toFixed(4)},0)"><path d="${pinion.d}"/></g>`;
+
+    // optional debug circles
+    const dbg = `
+      <circle cx="0" cy="0" r="${ring.r.toFixed(4)}"/>
+      <circle cx="${C.toFixed(4)}" cy="0" r="${pinion.r.toFixed(4)}"/>
+    `;
+    document.getElementById('debug').innerHTML = dbg;
+
+    // ====== Animation ======
+    // For internal mesh with fixed centers: directions are the SAME.
+    // If ring is fixed (default here), we animate just the pinion group.
+    // Angular speed in CSS is set directly; if you animate both, maintain the ratio:
+    //   ωp / ωr = Zr / Zp.
+    function rpmToDuration(rpm){ return (rpm<=0)? 0 : (60/rpm); } // seconds per revolution
+
+    // Apply CSS animations via inline style so transform-origin is correct
+    // SVG groups use their own coordinate system; we rely on transform-box: fill-box via UA.
+    const pinionDur = rpmToDuration(pinionRPM);
+    if (pinionDur>0){
+      pinionGroup.style.animation = `spin ${pinionDur}s linear infinite`;
+      pinionGroup.style.transformOrigin = `${C}px 0px`;
+    }
+    const ringDur = rpmToDuration(ringSpinRPM);
+    if (ringDur>0){
+      ringGroup.style.animation = `spin ${ringDur}s linear infinite`;
+      ringGroup.style.transformOrigin = `0px 0px`;
+    }
+  ]]></script>
+</svg>
